@@ -21,6 +21,7 @@ DATA = ROOT / 'data' / 'draws.json'
 STATUS = ROOT / 'data' / 'sync_status.json'
 API = 'https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result'
 FALLBACK = 'https://lottery.timetable.tw/draws/jin-cai-539'
+RECENT_ARCHIVE = 'https://star539.com/games/daily539'
 TZ = ZoneInfo('Asia/Taipei')
 HEADERS = {'Accept': 'application/json,text/html;q=0.9,*/*;q=0.5',
            'User-Agent': 'Mozilla/5.0 (compatible; Daily539HistoryUpdate/1.0)'}
@@ -119,6 +120,23 @@ def public_month(year, month):
     return items
 
 
+def recent_archive():
+    parser = CleanHTML()
+    parser.feed(fetch_url(RECENT_ARCHIVE, 'html'))
+    pattern = re.compile(
+        r'(\d{9})\s*·\s*民國\d+年第\d+期\s*'
+        r'(\d{4}/\d{2}/\d{2})[（(][^）)]{1,8}[）)]\s*'
+        r'((?:\d{1,2}\s+){4}\d{1,2})(?!\d)'
+    )
+    rows = [
+        normalize(date, list(map(int, nums.split())), period)
+        for period, date, nums in pattern.findall(' '.join(parser.text))
+    ]
+    if not rows:
+        raise ValueError('no parseable draw records in recent archive')
+    return rows
+
+
 def previous_month(year, month):
     return (year-1, 12) if month == 1 else (year, month-1)
 
@@ -150,6 +168,19 @@ def collect(now):
                 errors.append(f'Fallback {year}-{month:02d}: {type(e2).__name__}: {str(e2)[:150]}')
                 continue
         rows.extend(block)
+    expected = expected_latest_date(now)
+    if max((row['date'] for row in rows), default='') < expected:
+        try:
+            recent = [
+                row for row in recent_archive()
+                if row['date'][:7] in {f'{year:04d}-{month:02d}' for year, month in months}
+            ]
+            existing_dates = {row['date'] for row in rows}
+            extra = [row for row in recent if row['date'] not in existing_dates]
+            rows.extend(extra)
+            sources.append(f'Star539 recent archive: {len(extra)} additional dates')
+        except Exception as exc:
+            errors.append(f'Recent archive: {type(exc).__name__}: {str(exc)[:150]}')
     if not rows:
         raise RuntimeError('all sources failed: ' + ' | '.join(errors))
     return rows, sources, errors
@@ -184,7 +215,7 @@ def main():
             raise ValueError('existing result conflict; manual review required: ' + ','.join(disagreements))
         expected = expected_latest_date(now_tw())
         if max(saved) < expected:
-            raise RuntimeError(f'Latest draw {max(saved)} is older than expected {expected}; please retry after publication')
+            raise RuntimeError(f'Latest draw {max(saved)} is older than expected {expected}; please retry after publication. Sources: {sources}. Warnings: {errors}')
         original.update({'schema': 2, 'source': 'Taiwan Lottery API; public historical archive fallback', 'updatedAt': timestamp,
                          'draws': [saved[d] for d in sorted(saved)]})
         DATA.write_text(json.dumps(original, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
