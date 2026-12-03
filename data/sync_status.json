@@ -1,1 +1,8 @@
-{"ok":false,"lastSuccessAt":null,"message":"Waiting for first GitHub Actions sync","latestDate":"2026-12-01","count":128}
+{
+  "ok": false,
+  "attemptedAt": "2026-12-03T18:15:49+08:00",
+  "lastSuccessAt": null,
+  "message": "Latest draw 2026-12-01 is older than expected 2026-12-02; please retry after publication",
+  "latestDate": "2026-12-01",
+  "count": 128
+}
