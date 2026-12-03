@@ -1,0 +1,20 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync(__dirname+'/../index.html','utf8');
+const js=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
+const seed=html.match(/<script id="seedDraws" type="application\/json">([\s\S]*?)<\/script>/)[1];
+const elems={};
+const node=id=>elems[id]??(elems[id]={innerHTML:'',textContent:'',value:({strategy:'dual',poolSize:'18',budget:'500',historyLimit:'50',backtestPeriods:'60',backtestBudget:'10',manualInput:''})[id]||'',style:{},disabled:false,classList:{remove(){},add(){}},addEventListener(){},querySelectorAll(){return[]}});
+node('seedDraws').textContent=seed;
+const context=vm.createContext({console,Map,Set,Array,JSON,Math,Date,Intl,Error,Number,String,RegExp,Promise,URL,Blob,
+ document:{getElementById:node},localStorage:{getItem(){return null},setItem(){}},sessionStorage:{getItem(){return null},setItem(){}},location:{protocol:'file:'},alert:()=>{},confirm:()=>true,setTimeout,clearTimeout});
+vm.runInContext(js,context,{timeout:12000});
+const run=(code)=>vm.runInContext(code,context,{timeout:30000});
+assert.strictEqual(run('draws.length'),128);assert.strictEqual(run('topDate()'),'2026-12-01');
+run('recommend(false)');assert.strictEqual(run('currentPick.tickets.length'),10);assert.strictEqual(run('new Set(currentPick.tickets.map(t=>t.join("-"))).size'),10);
+assert.strictEqual(run('currentPick.pool.length'),18);
+assert.strictEqual(run('new Set(currentPick.tickets.flat()).size')<=18,true);
+run("$('strategy').value='pairs';$('poolSize').value='12';$('budget').value='100';recommend(false)");assert.strictEqual(run('currentPick.tickets.length'),2);assert.strictEqual(run('currentPick.pool.length'),12);
+run("$('strategy').value='random';recommend(false)");assert.strictEqual(run('currentPick.pool.length'),39);
+run('runBacktest()');assert.strictEqual(run('backtestRows.length'),4);assert.strictEqual(run('backtestRows[0].periods'),60);
+assert.strictEqual(run('backtestRows.every(r=>r.counts.reduce((a,b)=>a+b,0)===600)'),true);
+console.log('PASS UI core: 128 seeded, recent date 12/1, 10 unique tickets, candidate 18/12/39, four-strategy 60-period backtest');
