@@ -1,8 +1,17 @@
 {
-  "ok": false,
-  "attemptedAt": "2026-12-03T18:15:49+08:00",
-  "lastSuccessAt": null,
-  "message": "Latest draw 2026-12-01 is older than expected 2026-12-02; please retry after publication",
-  "latestDate": "2026-12-01",
-  "count": 128
+  "ok": true,
+  "attemptedAt": "2026-12-03T18:18:13+08:00",
+  "lastSuccessAt": "2026-12-03T18:18:13+08:00",
+  "message": "validated 27 entries; +1 new, 0 corrections; latest 2026-12-02",
+  "sources": [
+    "Public history fallback 2026-12: 1",
+    "Public history fallback 2026-11: 25",
+    "Star539 recent archive: 1 additional dates"
+  ],
+  "warnings": [
+    "Official API 2026-12: HTTPError: HTTP Error 403: Forbidden",
+    "Official API 2026-11: HTTPError: HTTP Error 403: Forbidden"
+  ],
+  "latestDate": "2026-12-02",
+  "count": 129
 }
