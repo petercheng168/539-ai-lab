@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "source": "Taiwan Lottery API; public historical archive fallback",
-  "updatedAt": "2026-12-04T10:05:37+08:00",
+  "updatedAt": "2026-12-04T16:40:36+08:00",
   "draws": [
     {
       "date": "2026-07-06",

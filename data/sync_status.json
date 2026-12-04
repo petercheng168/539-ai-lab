@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "attemptedAt": "2026-12-04T10:05:37+08:00",
-  "lastSuccessAt": "2026-12-04T10:05:37+08:00",
-  "message": "validated 28 entries; +1 new, 0 corrections; latest 2026-12-03",
+  "attemptedAt": "2026-12-04T16:40:36+08:00",
+  "lastSuccessAt": "2026-12-04T16:40:36+08:00",
+  "message": "validated 28 entries; +0 new, 0 corrections; latest 2026-12-03",
   "sources": [
     "Public history fallback 2026-12: 1",
     "Public history fallback 2026-11: 25",
