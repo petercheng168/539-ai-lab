@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "attemptedAt": "2026-12-06T05:58:40+08:00",
-  "lastSuccessAt": "2026-12-06T05:58:40+08:00",
-  "message": "validated 30 entries; +1 new, 0 corrections; latest 2026-12-05",
+  "attemptedAt": "2026-12-08T11:43:33+08:00",
+  "lastSuccessAt": "2026-12-08T11:43:33+08:00",
+  "message": "validated 31 entries; +1 new, 0 corrections; latest 2026-12-07",
   "sources": [
     "Public history fallback 2026-12: 1",
     "Public history fallback 2026-11: 25",
-    "Star539 recent archive: 4 additional dates"
+    "Star539 recent archive: 5 additional dates"
   ],
   "warnings": [
     "Official API 2026-12: HTTPError: HTTP Error 403: Forbidden",
     "Official API 2026-11: HTTPError: HTTP Error 403: Forbidden"
   ],
-  "latestDate": "2026-12-05",
-  "count": 132
+  "latestDate": "2026-12-07",
+  "count": 133
 }
