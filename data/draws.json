@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "source": "Taiwan Lottery API; public historical archive fallback",
-  "updatedAt": "2026-12-26T04:02:55+08:00",
+  "updatedAt": "2026-12-27T03:01:32+08:00",
   "draws": [
     {
       "date": "2026-07-06",
@@ -1539,6 +1539,17 @@
         36
       ],
       "period": "115000311"
+    },
+    {
+      "date": "2026-12-26",
+      "nums": [
+        7,
+        25,
+        27,
+        30,
+        34
+      ],
+      "period": "115000312"
     }
   ],
   "seedThrough": "2026-12-01"
