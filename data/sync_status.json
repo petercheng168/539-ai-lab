@@ -1,16 +1,16 @@
 {
   "ok": true,
-  "attemptedAt": "2026-12-31T07:44:46+08:00",
-  "lastSuccessAt": "2026-12-31T07:44:46+08:00",
-  "message": "validated 51 entries; +1 new, 0 corrections; latest 2026-12-30",
+  "attemptedAt": "2027-01-01T04:59:46+08:00",
+  "lastSuccessAt": "2027-01-01T04:59:46+08:00",
+  "message": "validated 27 entries; +1 new, 0 corrections; latest 2026-12-31",
   "sources": [
-    "Public history fallback 2026-12: 26",
-    "Public history fallback 2026-11: 25"
+    "Public history fallback 2026-12: 27"
   ],
   "warnings": [
-    "Official API 2026-12: HTTPError: HTTP Error 403: Forbidden",
-    "Official API 2026-11: HTTPError: HTTP Error 403: Forbidden"
+    "Official API 2027-01: HTTPError: HTTP Error 403: Forbidden",
+    "Fallback 2027-01: HTTPError: HTTP Error 404: Not Found",
+    "Official API 2026-12: HTTPError: HTTP Error 403: Forbidden"
   ],
-  "latestDate": "2026-12-30",
-  "count": 153
+  "latestDate": "2026-12-31",
+  "count": 154
 }
